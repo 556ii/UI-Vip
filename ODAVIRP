@@ -1,0 +1,72 @@
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+
+-- Cria a tela inicial
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "LanguageSelector"
+screenGui.Parent = game.CoreGui
+screenGui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 250, 0, 220)
+frame.Position = UDim2.new(0.5, -125, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Cantos arredondados no frame
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 12)
+frameCorner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 10)
+title.BackgroundTransparency = 1
+title.Text = "Select Language"
+title.TextColor3 = Color3.fromRGB(25, 25, 122)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 22
+title.Parent = frame
+
+-- Função para criar botões com cantos arredondados e cor personalizada
+local function createButton(text, order, callback)
+    local spacing = 10
+    local buttonHeight = 35
+    local topOffset = 60
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 200, 0, buttonHeight)
+    btn.Position = UDim2.new(0.5, -100, 0, topOffset + (order - 1) * (buttonHeight + spacing))
+    btn.BackgroundColor3 = Color3.fromRGB(138, 0, 0)
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Text = text
+    btn.Font = Enum.Font.SourceSans
+    btn.TextSize = 20
+    btn.Parent = frame
+    btn.MouseButton1Click:Connect(callback)
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = btn
+end
+
+-- Funções para abrir scripts traduzidos
+local function openEnglish()
+    screenGui:Destroy()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/556ii/zz/refs/heads/main/ENGLISH", true))()
+end
+
+local function openSpanish()
+    screenGui:Destroy()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/556ii/zzz/refs/heads/main/ESPANOL", true))()
+end
+
+local function openPortuguese()
+    screenGui:Destroy()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/556ii/zzzz/refs/heads/main/PORTUGUES", true))()
+end
+
+-- Botões centralizados e bem distribuídos
+createButton("English", 1, openEnglish)
+createButton("Español", 2, openSpanish)
+createButton("Português", 3, openPortuguese)
